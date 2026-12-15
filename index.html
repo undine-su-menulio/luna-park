@@ -38,6 +38,8 @@
 <div class="stat"><b id="total">195</b><span>аттракционов<br>на одной карте</span></div>
 <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Название, адрес или район" aria-label="Поиск по названию, адресу или району" autocomplete="off"></label>
 <div class="results" id="results" aria-live="polite"></div>
+<button type="button" class="mobile-toggle" id="mobile-toggle" aria-expanded="true" aria-controls="mobile-details">Свернуть меню ⌃</button>
+<div id="mobile-details" class="mobile-details">
 <button class="reset" id="reset">Показать все аттракционы ↗</button>
 <section class="legend" aria-label="Легенда: тип места размещения">
 <h2>Тип места · locationtype</h2>
@@ -56,6 +58,7 @@
 <p id="music-status" class="music-status" role="status" aria-live="polite">Подключаем музыку…</p>
 <p class="music-credit">Луна-парк · TERELYA · Анастасия Тереля · Антон Макаров · Так и должно быть · ℗ Lineup music</p>
 </section>
+</div>
 </aside>
 <audio id="music-audio" src="assets/luna-park.m4a" preload="metadata" autoplay loop></audio>
 <script src="assets/music.js" defer></script>
@@ -67,6 +70,9 @@
 <script>
 'use strict';
 const data=JSON.parse(document.getElementById('geodata').textContent);
+const mobileToggle=document.getElementById('mobile-toggle');
+const mobileDetails=document.getElementById('mobile-details');
+mobileToggle.addEventListener('click',()=>{const collapsed=mobileDetails.classList.toggle('is-collapsed');mobileToggle.setAttribute('aria-expanded',String(!collapsed));mobileToggle.textContent=collapsed?'Показать меню ⌄':'Свернуть меню ⌃';});
 const notice=document.getElementById('notice');
 function warn(text){notice.textContent=text;notice.hidden=false;}
 if(!window.L||!L.markerClusterGroup){warn('Не удалось загрузить библиотеки карты. Убедитесь, что папка assets находится рядом с index.html.');}else{
