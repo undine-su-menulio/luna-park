@@ -1,0 +1,16 @@
+{
+  "features": 195,
+  "geometry": "Point",
+  "coordinate_order": "longitude, latitude",
+  "crs": "WGS84 (RFC 7946)",
+  "bbox": [
+    37.153206983,
+    55.419121092,
+    37.928557212,
+    55.975266568
+  ],
+  "missing_photos": 0,
+  "missing_addresses": 0,
+  "unique_ids": 195,
+  "unique_coordinates": 149
+}

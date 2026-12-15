@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#01c89d">
+<title>Москва · навстречу чуду — карта аттракционов</title>
+<link rel="stylesheet" href="assets/comfortaa.css">
+<link rel="stylesheet" href="assets/leaflet.css">
+<link rel="stylesheet" href="assets/MarkerCluster.css">
+<style>
+:root{--accent:#01c89d;--ink:#244540;--muted:#72817b}*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:Comfortaa,sans-serif;color:var(--ink);background:#f4f6f2}button,input{font:inherit}button{cursor:pointer}#map{position:absolute;inset:0;background:#eef2ef}.leaflet-container{font-family:Comfortaa,sans-serif}.panel{position:absolute;z-index:1000;top:28px;left:28px;width:360px;padding:28px;background:rgba(255,255,255,.95);border:1px solid white;border-radius:26px;box-shadow:0 12px 50px #234c3920;backdrop-filter:blur(12px)}.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#51766b;font-weight:700}.eyebrow span{color:var(--accent)}h1{font-size:32px;line-height:1.3;letter-spacing:-1.5px;margin:18px 0 12px}h1 em{font-style:normal;color:#00a982}.intro{font-size:12px;line-height:1.9;color:var(--muted);margin-bottom:20px}.divider{height:1px;background:#e8eeeb;margin:20px 0}.stat{display:flex;gap:14px;align-items:center}.stat b{font-size:32px;color:#009f7e}.stat span{font-size:11px;line-height:1.7;color:var(--muted)}.search{display:flex;align-items:center;gap:9px;background:#f2f6f3;border:1px solid #dce8e1;border-radius:12px;padding:12px;margin-top:20px}.search input{border:0;outline:0;background:transparent;width:100%;font-size:11px;color:var(--ink)}.search:focus-within{border-color:var(--accent)}.results{display:none;max-height:190px;overflow:auto;margin-top:8px}.results.visible{display:block}.result{display:block;text-align:left;border:0;border-bottom:1px solid #ecf0ed;background:transparent;padding:12px 4px;width:100%;color:var(--ink);font-size:11px;line-height:1.6}.result:hover{background:#e9faf4}.result small{display:block;color:var(--muted);font-size:9px}.hint{font-size:10px;color:var(--muted);line-height:1.9;margin:18px 0 0}.reset{margin-top:16px;border:0;background:var(--accent);color:#063e32;width:100%;border-radius:11px;padding:12px;font-size:11px;font-weight:700}.reset:hover{background:#00b68e}.tag{position:absolute;bottom:28px;left:28px;z-index:900;background:#fffE;border-radius:12px;padding:13px 18px;font-size:10px;box-shadow:0 5px 20px #234c3912}.tag span{color:#00a680}.garland{position:absolute;inset:0 0 auto;height:13px;z-index:1100;pointer-events:none;background:radial-gradient(ellipse at center,#01c89d 0 3px,transparent 5px) 0 0/72px 14px repeat-x;filter:drop-shadow(0 2px 5px #01c89d70)}.snow{position:absolute;inset:0;z-index:500;pointer-events:none;overflow:hidden}.flake{position:absolute;color:#fff;filter:drop-shadow(0 0 2px #809b8c60);animation:fall linear infinite;top:-30px}@keyframes fall{to{transform:translate(35px,110vh) rotate(100deg)}}@media(prefers-reduced-motion:reduce){.flake{animation:none;display:none}}
+.carousel-marker{background:none;border:0}.carousel-art{display:block;width:100%;height:100%;filter:drop-shadow(0 5px 3px #30453e40);transition:transform .18s}.carousel-marker:hover .carousel-art,.carousel-marker:focus .carousel-art{transform:translateY(-4px) scale(1.12)}.cluster-count{position:absolute;right:-4px;top:-2px;border:2px solid white;background:var(--accent);color:#064333;min-width:23px;height:23px;border-radius:16px;font-size:10px;font-weight:700;display:grid;place-items:center;padding:0 4px;box-shadow:0 2px 6px #24454030}.leaflet-tooltip.attraction-tip{padding:0;border:0;border-radius:18px;background:#fff;box-shadow:0 12px 40px #163d3930;white-space:normal;pointer-events:none}.attraction-card{width:270px;overflow:hidden;border-radius:17px}.photo-box{height:155px;position:relative;background:linear-gradient(135deg,#e9f8f0,#f8f0e2);display:grid;place-items:center;color:#65887b;text-align:center;font-size:11px}.photo-box img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.photo-fallback{padding:22px;line-height:1.8}.card-body{padding:17px}.card-body .label{font-size:8px;letter-spacing:1.6px;color:#009e7b;text-transform:uppercase}.card-body h2{font-size:13px;line-height:1.65;margin:8px 0;overflow-wrap:anywhere}.address{font-size:10px;line-height:1.8;color:#61776f}.district{font-size:9px;color:#81928a;margin-top:8px;line-height:1.7}.leaflet-popup-content{margin:0!important;width:270px!important}.leaflet-popup-content-wrapper{padding:0;border-radius:18px;overflow:hidden}.leaflet-popup-close-button{background:white!important;border-radius:50%;top:8px!important;right:8px!important;z-index:5}.leaflet-control-zoom{border:0!important;box-shadow:0 4px 20px #234c3920!important;border-radius:12px!important;overflow:hidden}.leaflet-control-zoom a{color:#226454!important;width:40px!important;height:40px!important;line-height:40px!important}.leaflet-top.leaflet-right{top:24px;right:18px}.leaflet-control-attribution{font-size:9px!important}.notice{position:absolute;z-index:1100;bottom:55px;right:18px;max-width:300px;padding:14px;background:white;border-radius:12px;font-size:11px;line-height:1.8;box-shadow:0 6px 30px #234c3920}.notice[hidden]{display:none}
+@media(max-width:640px){.panel{left:12px;top:22px;width:calc(100% - 80px);padding:17px;border-radius:18px}h1{font-size:23px;margin:9px 0}.intro,.divider,.stat,.hint{display:none}.eyebrow{font-size:8px}.search{margin-top:12px;padding:10px}.reset{margin-top:8px;padding:9px;font-size:10px}.tag{left:12px;bottom:27px;font-size:9px;padding:10px}.leaflet-top.leaflet-right{right:4px;top:14px}.results{max-height:120px}.attraction-card,.leaflet-popup-content{width:240px!important}.photo-box{height:130px}.notice{bottom:70px;left:12px;right:12px}}
+/* Larger, higher-contrast snow stays above the map and never intercepts gestures. */
+.flake{top:-42px;line-height:1;filter:drop-shadow(0 1px 2px #547b8699) drop-shadow(0 0 5px #ffffffb3)}
+@keyframes fall{0%{transform:translate3d(-15px,-20px,0) rotate(0deg)}50%{transform:translate3d(24px,55vh,0) rotate(85deg)}100%{transform:translate3d(65px,110vh,0) rotate(170deg)}}
+.leaflet-winterBase-pane{filter:brightness(1.08) saturate(.42) contrast(.88) sepia(.12)}
+.legend{margin-top:17px;padding-top:14px;border-top:1px solid #e8eeeb}
+.legend h2{margin:0 0 9px;font-size:10px;letter-spacing:.5px}
+.legend-row{display:flex;align-items:center;gap:9px;font-size:10px;line-height:1.5;margin:3px 0}
+.legend-symbol{display:inline-block;width:28px;height:32px;flex:0 0 28px}
+.legend-symbol .carousel-art{filter:drop-shadow(0 2px 2px #30453e25)}
+.legend-note{font-size:9px;color:var(--muted);line-height:1.7;margin:8px 0 0}
+@media(min-width:641px){.panel{max-height:calc(100dvh - 60px);overflow-y:auto}}
+@media(max-width:640px){.legend{margin-top:10px;padding-top:8px}.legend h2{font-size:9px;margin-bottom:5px}.legend-row{font-size:9px;display:inline-flex;margin:0 10px 3px 0;gap:4px}.legend-symbol{width:21px;height:24px;flex-basis:21px}.legend-note{font-size:8px;margin-top:3px}}
+</style>
+</head>
+<body>
+<main id="map" aria-label="Интерактивная карта аттракционов Москвы"></main>
+<div class="garland" aria-hidden="true"></div><div class="snow" aria-hidden="true" id="snow"></div>
+<aside class="panel" aria-label="О карте и поиск">
+<div class="eyebrow"><span>✦</span> Зимняя коллекция · Москва</div>
+<h1>Навстречу<br><em>чуду</em></h1>
+<p class="intro">Маленькое путешествие за большим<br>настроением. Найдите свою карусель!</p>
+<div class="divider"></div>
+<div class="stat"><b id="total">195</b><span>аттракционов<br>на одной карте</span></div>
+<label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Название, адрес или район" aria-label="Поиск по названию, адресу или району" autocomplete="off"></label>
+<div class="results" id="results" aria-live="polite"></div>
+<button class="reset" id="reset">Показать все аттракционы ↗</button>
+<section class="legend" aria-label="Легенда: тип места размещения">
+<h2>Тип места · locationtype</h2>
+<div class="legend-row"><span class="legend-symbol" data-icon="1" aria-hidden="true"></span><span>Парк <span id="park-count"></span></span></div>
+<div class="legend-row"><span class="legend-symbol" data-icon="0" aria-hidden="true"></span><span>Площадка <span id="site-count"></span></span></div>
+<div class="legend-row"><span class="legend-symbol" data-icon="2" aria-hidden="true"></span><span>Группа разных типов</span></div>
+<p class="legend-note">Число на иконке — количество аттракционов в группе. Нажмите, чтобы раскрыть.</p>
+</section>
+<p class="hint">Наведите на карусель — загляните внутрь.<br>Нажмите на число — раскройте группу.<br>Масштаб — колёсиком или кнопками + / −.</p>
+</aside>
+<div class="tag"><span>✦</span> Пусть город дарит радость</div>
+<div class="notice" id="notice" role="status" hidden></div>
+<script src="assets/leaflet.js"></script>
+<script src="assets/leaflet.markercluster.js"></script>
+<script id="geodata" type="application/json">__GEOJSON__</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('geodata').textContent);
+const notice=document.getElementById('notice');
+function warn(text){notice.textContent=text;notice.hidden=false;}
+if(!window.L||!L.markerClusterGroup){warn('Не удалось загрузить библиотеки карты. Убедитесь, что папка assets находится рядом с index.html.');}else{
+const map=L.map('map',{zoomControl:false,maxZoom:20,minZoom:3});
+map.createPane('winterBase').style.zIndex=200;
+map.createPane('winterLabels').style.zIndex=250;
+L.control.zoom({position:'topright',zoomInTitle:'Приблизить',zoomOutTitle:'Отдалить'}).addTo(map);
+let tileErrors=0;
+const tiles=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{pane:'winterBase',maxNativeZoom:16,maxZoom:20,attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, USGS, NGA, EPA, USDA, NPS'}).addTo(map);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{pane:'winterLabels',maxNativeZoom:16,maxZoom:20}).addTo(map);
+tiles.on('tileerror',()=>{if(++tileErrors===6)warn('Подложка временно недоступна. Проверьте интернет. Точки и карточки остаются доступны.');});
+tiles.on('tileload',()=>{tileErrors=0;notice.hidden=true;});
+function carousel(seed=0){
+ const colors=[['#fa6b82','#bf345a'],['#01c89d','#008f7d'],['#a28af1','#6950b9']];
+ const [light,dark]=colors[seed%colors.length];
+ return `<svg class="carousel-art" viewBox="0 0 64 72" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse cx="32" cy="64" rx="25" ry="5" fill="#274e43" opacity=".13"/><path d="M12 54v7c0 7 40 7 40 0v-7" fill="${dark}"/><ellipse cx="32" cy="54" rx="20" ry="6" fill="#ffdb8b"/><path d="M17 31v23m30-23v23M32 26v29" stroke="#c48d38" stroke-width="3"/><path d="M18 31v22m28-22v22M33 28v25" stroke="#ffe9ac" stroke-width="1"/><path d="M12 29Q32 1 52 29Z" fill="${dark}"/><path d="M12 29Q24 12 32 9L26 29Z" fill="${light}"/><path d="M32 9Q40 15 52 29H38Z" fill="${light}"/><path d="M32 9L31 3L43 6L32 10" fill="#01c89d"/><ellipse cx="32" cy="29" rx="25" ry="7" fill="${light}"/><path d="M7 29q4 12 9 3q5 10 10 2q6 9 12 0q5 8 10-2q5 9 9-3" fill="${dark}"/><path d="M8 28Q32 37 56 28" stroke="#ffe5a0" stroke-width="2" fill="none"/><g fill="#fff3bf"><circle cx="13" cy="30" r="1.5"/><circle cx="23" cy="33" r="1.5"/><circle cx="33" cy="34" r="1.5"/><circle cx="43" cy="33" r="1.5"/><circle cx="53" cy="30" r="1.5"/></g><g fill="#fff3d5" stroke="#d7a65a" stroke-width=".6"><path d="M14 44l4-5l4 2l4-2l3 5l-3 4l-1 6h-3v-5h-5l-1 5h-3l1-9l-3-1Z"/><path d="M36 44l4-5l4 2l4-2l3 5l-3 4l-1 6h-3v-5h-5l-1 5h-3l1-9l-3-1Z"/></g><path d="M10 56Q32 65 54 56" fill="none" stroke="#ffe6aa" stroke-width="2"/><path d="M12 60Q32 67 51 60" fill="none" stroke="white" opacity=".4"/></svg>`;
+}
+function icon(seed,count){return L.divIcon({className:'carousel-marker',html:carousel(seed)+(count?`<span class="cluster-count">${count}</span>`:''),iconSize:count?[54,61]:[44,50],iconAnchor:count?[27,56]:[22,46],tooltipAnchor:[20,-29],popupAnchor:[0,-42]});}
+function locationColor(type){return type==='парк'?1:type==='площадка'?0:2;}
+document.querySelectorAll('.legend-symbol').forEach(e=>e.innerHTML=carousel(Number(e.dataset.icon)));
+document.getElementById('park-count').textContent='· '+data.features.filter(f=>f.properties.locationtype==='парк').length;
+document.getElementById('site-count').textContent='· '+data.features.filter(f=>f.properties.locationtype==='площадка').length;
+function card(p){
+ const root=document.createElement('article');root.className='attraction-card';
+ const photo=document.createElement('div');photo.className='photo-box';
+ const fallback=document.createElement('div');fallback.className='photo-fallback';fallback.textContent=p.photo?'Загружаем фотографию…':'Фотография не указана';photo.append(fallback);
+ if(p.photo){const img=document.createElement('img');img.alt='Аттракцион «'+p.name+'»';img.referrerPolicy='no-referrer';img.onload=()=>fallback.hidden=true;img.onerror=()=>{img.remove();fallback.hidden=false;fallback.textContent='Фотография временно недоступна';};img.src='https://data.mos.ru/api/v2/odata/MEDIA/showFile?id='+encodeURIComponent(p.photo);photo.append(img);}
+ root.append(photo);const body=document.createElement('div');body.className='card-body';
+ for(const [tag,cls,text] of [['div','label','Москва · аттракцион'],['h2','',p.name||'Аттракцион'],['div','address','Адрес: '+(p.location||'не указан в источнике')],['div','district',[p.district,p.admarea].filter(Boolean).join(' · ')]]){const e=document.createElement(tag);e.className=cls;e.textContent=text;body.append(e);}root.append(body);return root;
+}
+const clusters=L.markerClusterGroup({maxClusterRadius:43,showCoverageOnHover:false,spiderfyOnMaxZoom:true,zoomToBoundsOnClick:true,spiderfyDistanceMultiplier:1.8,iconCreateFunction:c=>{const types=new Set(c.getAllChildMarkers().map(m=>m.options.locationtype));return icon(types.size===1?locationColor([...types][0]):2,c.getChildCount());}});
+const entries=[];
+data.features.forEach(f=>{const p=f.properties;const [lng,lat]=f.geometry.coordinates;const marker=L.marker([lat,lng],{icon:icon(locationColor(p.locationtype)),locationtype:p.locationtype,title:p.name,alt:p.name,keyboard:true,riseOnHover:true});
+ marker.bindTooltip(()=>card(p),{className:'attraction-tip',direction:'auto',opacity:1,offset:[4,0]});
+ marker.bindPopup(()=>card(p),{maxWidth:270,minWidth:240,autoPanPaddingTopLeft:L.point(innerWidth>640?410:12,innerWidth>640?35:245),autoPanPaddingBottomRight:[25,35]});
+ marker.on('click',()=>marker.closeTooltip());marker.on('keydown',e=>{if(e.originalEvent.key==='Enter')marker.openPopup();});
+ entries.push({marker,p});clusters.addLayer(marker);});
+map.addLayer(clusters);
+function fitAll(){map.closePopup();map.fitBounds(clusters.getBounds(),{paddingTopLeft:innerWidth>640?[420,65]:[35,245],paddingBottomRight:[65,65],maxZoom:12});}
+fitAll();document.getElementById('total').textContent=data.features.length;
+const search=document.getElementById('search'),results=document.getElementById('results');
+document.getElementById('reset').onclick=()=>{search.value='';results.classList.remove('visible');results.replaceChildren();fitAll();};
+search.addEventListener('input',()=>{const q=search.value.trim().toLocaleLowerCase('ru');results.replaceChildren();results.classList.toggle('visible',!!q);if(!q)return;
+ const found=entries.filter(({p})=>[p.name,p.location,p.district,p.admarea].join(' ').toLocaleLowerCase('ru').includes(q));
+ if(!found.length){results.textContent='Ничего не найдено';return;}
+ const summary=document.createElement('small');summary.textContent=`Найдено: ${found.length}`;results.append(summary);
+ found.forEach(({marker,p})=>{const b=document.createElement('button');b.className='result';b.textContent=p.name;const sub=document.createElement('small');sub.textContent=p.location;b.append(sub);b.onclick=()=>{results.classList.remove('visible');clusters.zoomToShowLayer(marker,()=>marker.openPopup());};results.append(b);});});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){results.classList.remove('visible');map.closePopup();}});
+let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>map.invalidateSize(),150);});
+}
+for(let i=0;i<38;i++){const e=document.createElement('span');e.className='flake';e.textContent=i%3?'•':'❄';e.style.cssText=`left:${(i*43.7)%100}%;font-size:${i%3?12+i%4*3:22+i%5*3}px;animation-duration:${10+i%8*1.5}s;animation-delay:-${i*2.7}s;opacity:${.55+i%4*.12}`;document.getElementById('snow').append(e);}
+</script>
+</body>
+</html>
