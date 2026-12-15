@@ -25,6 +25,7 @@
 @media(min-width:641px){.panel{max-height:calc(100dvh - 60px);overflow-y:auto}}
 @media(max-width:640px){.legend{margin-top:10px;padding-top:8px}.legend h2{font-size:9px;margin-bottom:5px}.legend-row{font-size:9px;display:inline-flex;margin:0 10px 3px 0;gap:4px}.legend-symbol{width:21px;height:24px;flex-basis:21px}.legend-note{font-size:8px;margin-top:3px}}
 </style>
+<link rel="stylesheet" href="assets/music.css">
 </head>
 <body>
 <main id="map" aria-label="Интерактивная карта аттракционов Москвы"></main>
@@ -46,7 +47,18 @@
 <p class="legend-note">Число на иконке — количество аттракционов в группе. Нажмите, чтобы раскрыть.</p>
 </section>
 <p class="hint">Наведите на карусель — загляните внутрь.<br>Нажмите на число — раскройте группу.<br>Масштаб — колёсиком или кнопками + / −.</p>
+<section class="music" aria-label="Музыка">
+<div class="music-heading"><span aria-hidden="true">♫</span> Луна-парк</div>
+<div class="music-controls">
+<button type="button" id="music-play" aria-label="Включить музыку" aria-pressed="false" title="Включить музыку">Включить ▶</button>
+<label class="music-volume">Громкость <input id="music-volume" type="range" min="0" max="100" step="1" value="35" aria-label="Громкость музыки"><output id="music-volume-value" for="music-volume">35%</output></label>
+</div>
+<p id="music-status" class="music-status" role="status" aria-live="polite">Подключаем музыку…</p>
+<p class="music-credit">Луна-парк · TERELYA · Анастасия Тереля · Антон Макаров · Так и должно быть · ℗ Lineup music</p>
+</section>
 </aside>
+<audio id="music-audio" src="assets/luna-park.m4a" preload="metadata" autoplay loop></audio>
+<script src="assets/music.js" defer></script>
 <div class="tag"><span>✦</span> Пусть город дарит радость</div>
 <div class="notice" id="notice" role="status" hidden></div>
 <script src="assets/leaflet.js"></script>

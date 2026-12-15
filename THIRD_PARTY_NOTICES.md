@@ -1,5 +1,13 @@
 # Сторонние компоненты
 
+## Музыка
+
+`assets/luna-park.m4a` извлечён без повторного сжатия из предоставленного пользователем видео «Луна-парк.mp4».
+
+Луна-парк · TERELYA · Анастасия Тереля · Антон Макаров · Так и должно быть · ℗ Lineup music
+
+Музыка не распространяется под лицензиями библиотек проекта. Публичное размещение требует соответствующих прав или разрешения правообладателей; указание авторов само по себе такого разрешения не предоставляет.
+
 - **Leaflet 1.9.4** — BSD-2-Clause, https://github.com/Leaflet/Leaflet. Текст лицензии: `assets/licenses/Leaflet-LICENSE.txt`.
 - **Leaflet.markercluster 1.5.3** — MIT, https://github.com/Leaflet/Leaflet.markercluster. Текст лицензии: `assets/licenses/MarkerCluster-LICENSE.txt`.
 - **Comfortaa** — SIL Open Font License 1.1, автор Johan Aakerlund и участники проекта. Источник распространения: https://github.com/google/fonts/tree/main/ofl/comfortaa. Текст лицензии: `assets/licenses/Comfortaa-OFL.txt`.

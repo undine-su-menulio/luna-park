@@ -1,0 +1,19 @@
+.music{margin-top:16px;padding-top:14px;border-top:1px solid #e8eeeb}
+.music-heading{font-size:11px;font-weight:700;margin-bottom:10px}
+.music-heading span{color:#009f7e;margin-right:6px}
+.music-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.music-controls button{border:1px solid #cfe4db;border-radius:9px;background:#f3f9f5;color:#244540;padding:8px 9px;font-size:10px}
+.music-controls button:first-child{background:#01c89d;border-color:#01c89d}
+.music-controls button:focus-visible,.music-volume input:focus-visible{outline:2px solid #008f7d;outline-offset:3px}
+.music-controls button:disabled{opacity:.55;cursor:default}
+.music-volume{display:flex;align-items:center;gap:6px;font-size:9px;flex:1;min-width:140px}
+.music-volume input{appearance:none;-webkit-appearance:none;background:transparent;min-width:50px;width:70px;flex:1;height:24px;margin:0;cursor:pointer;color-scheme:light}
+.music-volume input::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:#e2eee8;border:1px solid #d0e3d9}
+.music-volume input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:15px;height:15px;margin-top:-5.5px;border-radius:50%;background:#01c89d;border:2px solid white;box-shadow:0 1px 4px #24454030}
+.music-volume input::-moz-range-track{height:5px;border-radius:6px;background:#e2eee8;border:1px solid #d0e3d9}
+.music-volume input::-moz-range-progress{height:5px;border-radius:6px;background:#b1ead6}
+.music-volume input::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:#01c89d;border:2px solid white;box-shadow:0 1px 4px #24454030}
+.music-volume output{min-width:29px;font-size:9px}
+.music-status{font-size:9px;line-height:1.6;color:#61776f;margin:9px 0}
+.music-credit{font-size:8px;line-height:1.8;color:#72817b;margin:8px 0 0}
+@media(max-width:640px){.panel{max-height:calc(100dvh - 95px);overflow-y:auto}.music{margin-top:10px;padding-top:9px}.music-heading{font-size:10px;margin-bottom:7px}.music-credit{font-size:8px}.music-status{margin:6px 0}}
