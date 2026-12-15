@@ -24,6 +24,9 @@
 .legend-note{font-size:9px;color:var(--muted);line-height:1.7;margin:8px 0 0}
 @media(min-width:641px){.panel{max-height:calc(100dvh - 60px);overflow-y:auto}}
 @media(max-width:640px){.legend{margin-top:10px;padding-top:8px}.legend h2{font-size:9px;margin-bottom:5px}.legend-row{font-size:9px;display:inline-flex;margin:0 10px 3px 0;gap:4px}.legend-symbol{width:21px;height:24px;flex-basis:21px}.legend-note{font-size:8px;margin-top:3px}}
+.author-footer{position:absolute;bottom:0;left:0;right:0;z-index:1000;min-height:25px;padding:6px 12px;background:rgba(255,255,255,.94);text-align:center;font-size:9px;line-height:1.6;color:#61776f}
+.author-footer a{color:inherit;text-decoration:none}.author-footer a:hover{text-decoration:underline}.leaflet-bottom{bottom:27px}
+@media(max-width:640px){.author-footer{font-size:8px;padding:5px 10px;min-height:37px}.leaflet-bottom{bottom:39px}.tag{bottom:61px}}
 </style>
 <link rel="stylesheet" href="assets/music.css">
 </head>
@@ -64,6 +67,7 @@
 <script src="assets/music.js" defer></script>
 <div class="tag"><span>✦</span> Пусть город дарит радость</div>
 <div class="notice" id="notice" role="status" hidden></div>
+<footer class="author-footer">Карта Марии Казаковой • <a href="mailto:marikasakowa@gmail.com">marikasakowa@gmail.com</a> • Telegram: <a href="https://t.me/oilunem" target="_blank" rel="noopener noreferrer">@oilunem</a> • Москва, 2026</footer>
 <script src="assets/leaflet.js"></script>
 <script src="assets/leaflet.markercluster.js"></script>
 <script id="geodata" type="application/json">__GEOJSON__</script>
